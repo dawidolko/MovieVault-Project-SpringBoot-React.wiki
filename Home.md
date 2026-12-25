@@ -1,5 +1,7 @@
 # MovieVault
 
+![MovieVault: a picture of the project above a band with its logo, its name and dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/MovieVault-Project-SpringBoot-React/images/banner.jpg)
+
 MovieVault is a full-stack movie review platform inspired by IMDb and Filmweb. Users browse a movie catalogue, write and rate reviews, like other reviews and keep a personal watchlist. Reviews written by critic accounts are flagged, and each movie shows a separate critic average and user average. Admins get an analytics dashboard and user management.
 
 It is a Spring Boot REST API secured with JWT, a React and TypeScript single-page app, and a MariaDB database, run together with Docker Compose. Nginx in the frontend container serves the app and proxies API calls.
@@ -19,6 +21,8 @@ It is a Spring Boot REST API secured with JWT, a React and TypeScript single-pag
 - Admin user management: change roles, delete accounts
 - Demo data seeded on first start when `APP_DB_SEED=true`
 - An accessibility panel on every page (text size, contrast, font, motion)
+
+![Admin dashboard with totals, genre distribution donut chart, reviews per month bar chart and most active reviewers](https://raw.githubusercontent.com/dawidolko/MovieVault-Project-SpringBoot-React/main/docs/screenshots/admin-dashboard.webp)
 
 ## Tech stack
 

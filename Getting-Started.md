@@ -21,6 +21,8 @@ docker compose up --build -d
 
 The compose file sets `APP_DB_SEED=true`, so the backend seeds roles, genres, people, movies, users and reviews on first start. The demo accounts (admin, critic, user) are listed in the README's "Demo Accounts" table and created by `backend/src/main/java/com/movievault/seed/UserSeeder.java`.
 
+![Login page with email and password fields](https://raw.githubusercontent.com/dawidolko/MovieVault-Project-SpringBoot-React/main/docs/screenshots/login.webp)
+
 ## Run without Docker
 
 Create a `movievault` database, then check `backend/src/main/resources/application.properties` (it expects `jdbc:mysql://localhost:3306/movievault` as `root`, with seeding off).

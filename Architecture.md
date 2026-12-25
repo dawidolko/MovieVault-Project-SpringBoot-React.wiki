@@ -61,3 +61,5 @@ flowchart LR
     S -->|password reset| M[SMTP]
     B -->|poster and photo URLs| T[image.tmdb.org]
 ```
+
+![Application Architecture](https://raw.githubusercontent.com/dawidolko/MovieVault-Project-SpringBoot-React/main/docs/diagrams/architecture.svg)
