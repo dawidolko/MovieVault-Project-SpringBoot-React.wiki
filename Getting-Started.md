@@ -21,7 +21,7 @@ docker compose up --build -d
 
 The compose file sets `APP_DB_SEED=true`, so the backend seeds roles, genres, people, movies, users and reviews on first start. The demo accounts (admin, critic, user) are listed in the README's "Demo Accounts" table and created by `backend/src/main/java/com/movievault/seed/UserSeeder.java`.
 
-![Login page with email and password fields](https://raw.githubusercontent.com/dawidolko/MovieVault-Project-SpringBoot-React/main/docs/screenshots/login.webp)
+![Catalogue with search, filters by genre, decade and length, and a grid of posters with two scores each](https://raw.githubusercontent.com/dawidolko/MovieVault-Project-SpringBoot-React/main/docs/screenshots/movies.webp)
 
 ## Run without Docker
 
@@ -38,12 +38,12 @@ npm install
 npm run dev
 ```
 
-Pass `APP_DB_SEED=true` to the backend once to load demo data. Read [[FAQ]] first: the Vite dev server has no API proxy configured.
+Pass `APP_DB_SEED=true` to the backend once to load demo data. The Vite dev server passes `/api` on to `http://127.0.0.1:8080`.
 
 ## Build
 
 ```bash
-cd backend && ./mvnw clean install      # builds the jar (runs tests)
+cd backend && ./mvnw clean install      # builds the jar and runs the tests
 cd frontend && npm run build            # tsc && vite build
 ```
 
@@ -57,3 +57,11 @@ cd frontend && npm run build            # tsc && vite build
 | `npm run lint` | `eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0` |
 | `npm run format` | `prettier --write .` |
 | `npm test` | `jest` |
+
+## Tests
+
+```bash
+cd backend && ./mvnw test
+```
+
+The tests use a database in memory, so nothing has to run. In `frontend/`, `npm run lint` and `npm run build` check the pages.

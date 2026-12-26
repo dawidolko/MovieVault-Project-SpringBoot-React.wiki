@@ -1,6 +1,12 @@
 # Deployment
 
-There is no CI workflow or hosting config in the repository (`.github/` holds only `FUNDING.yml`). The stack runs locally with Docker Compose; it is shown in a [video demo on YouTube](https://youtu.be/ooIoa_PGRzk).
+## The public demo
+
+[movievault.dawidolko.pl](https://movievault.dawidolko.pl) runs from the folder [`deploy/`](https://github.com/dawidolko/MovieVault-Project-SpringBoot-React/tree/main/deploy): one container of at most 384 MB with nginx, the built pages and the API. The database is H2 in the memory of the API (Spring profile `demo`), so there is no database server and nothing to back up. The API starts again every night at 02:00 UTC, and the sample data with it. `release.sh` builds a commit, starts it, checks two pages and goes back when they do not answer. The steps are in [`deploy/README.md`](https://github.com/dawidolko/MovieVault-Project-SpringBoot-React/blob/main/deploy/README.md).
+
+One button makes a guest account. Registration, the profile and every change of the catalogue are refused by the server there, there is no administrator, and only its author sees the review of a guest.
+
+There is no CI workflow in the repository.
 
 ## Docker Compose
 
@@ -21,10 +27,11 @@ Spring Boot reads `application.properties` and lets environment variables overri
 | `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | Database connection (set in compose) |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | Schema handling; `update` in compose and properties |
 | `APP_DB_SEED` / `app.db.seed` | Seed demo data on start (`true` in compose, `false` in properties) |
-| `jwt.secret`, `jwt.expirationTime` | JWT signing key and lifetime (86400000 ms = 24 h) |
-| `mail.from`, `spring.mail.host`, `spring.mail.port`, `spring.mail.username`, `spring.mail.password` | SMTP for password reset e-mails |
+| `JWT_SECRET`, `jwt.expirationTime` | JWT signing key, at least 32 characters, and lifetime (86400000 ms = 24 h). Without a key every start makes a new one and signs everybody out |
+| `APP_URL` | The public address of the pages, used in the password reset message |
+| `MAIL_FROM`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP for password reset e-mails |
 | `MARIADB_ROOT_PASSWORD`, `MARIADB_DATABASE` | MariaDB container setup |
 
-Actuator exposes only `/actuator/health` (with probes and details).
+Actuator exposes only `/actuator/health`, without details.
 
-For any public deployment, override `jwt.secret`, the database password and the mail credentials through environment variables instead of using the values in `application.properties` and the compose file.
+For any public deployment set `JWT_SECRET`, the database password and the mail account through environment variables instead of using the values in the compose file.

@@ -2,7 +2,7 @@
 
 ### `npm run dev` starts, but every API call fails.
 
-`frontend/src/services/api.ts` uses `baseURL: "/api"`, and `frontend/vite.config.ts` has no proxy. In Docker, Nginx forwards `/api` to the backend; with the Vite dev server the requests hit port 5173 and fail. Add a `server.proxy` entry for `/api` (and `/avatars`) pointing to `http://localhost:8080`, or use the Docker stack.
+`frontend/vite.config.ts` passes `/api` on to `http://127.0.0.1:8080`. Start the backend first, or change the address there when it runs elsewhere. Only `/api` is passed on, so uploaded avatars show in the Docker stack and not on the dev server.
 
 ### The catalogue is empty.
 
@@ -14,19 +14,19 @@ The frontend container binds host port 80. Change `"80:80"` in `docker-compose.y
 
 ### Why are some images missing offline?
 
-Posters and actor photos are URLs on `image.tmdb.org`, not files in the repository. They need internet access.
+The sample data of a local installation links posters and photos on `image.tmdb.org`, which need internet access. A movie without a poster gets a plain cover with its title. The pictures of the public demo are files in `frontend/public/films`.
 
 ### Password reset e-mails do not arrive.
 
-Reset mails go through the SMTP settings in `application.properties` (`spring.mail.*`, `mail.from`). Set your own SMTP host and credentials through environment variables.
+Reset mails go through the mail server set with `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM`. None is set by default.
 
 ### Where are uploaded avatars stored?
 
 In `uploads/avatars` relative to the backend's working directory (`WebConfig`), served at `/avatars/**`. In Docker this folder is inside the container and is not on a volume, so avatars are lost when the container is recreated.
 
-### `npm test` fails with "No tests found".
+### Where are the tests?
 
-Jest is configured (`jest.config.cjs`, `babel.config.cjs`), but the repository contains no test files yet. The backend has no tests either; the Docker build skips them with `-DskipTests`.
+The backend has tests of the accounts, the catalogue, the reviews, the limits and the demo; run `./mvnw test`. The Docker build skips them with `-DskipTests`. Jest is configured in `frontend/`, but there are no test files yet.
 
 ### The README shows `POST /api/watchlist`. Is that right?
 
@@ -34,4 +34,8 @@ The controller maps it as `POST /api/watchlist/{movieId}` (and `DELETE /api/watc
 
 ### Is it a desktop app?
 
-No. The GitHub description calls it a desktop application, but the code is a web app: a React SPA served by Nginx and a Spring Boot API.
+No. It is a web app: a React SPA served by Nginx and a Spring Boot API.
+
+### I was signed out after I changed my password.
+
+A new password or address ends every other session and voids a reset link that was sent before. A role that is taken away counts at once.
